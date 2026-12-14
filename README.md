@@ -2,7 +2,25 @@
 
 **Smarter IT Spending, Better Access Governance.**
 
-Interactive Streamlit proof of concept reviewing SaaS seat assignment, observed 30-day usage and renewal dates with synthetic or user-supplied CSV data. It produces deterministic recommendations and a transparent potential-savings estimate. It does **not** connect to identity providers, execute license changes, or claim realized savings.
+![Illustrative synthetic dashboard preview](docs/dashboard-preview.svg)
+
+Interactive Streamlit proof of concept reviewing SaaS seat assignment, observed 30-day usage and renewal dates using synthetic or user-supplied CSV data. It produces deterministic review recommendations and a transparent potential-savings estimate. It does **not** connect to identity providers, execute license changes, or claim realized savings.
+
+[![Tests](https://github.com/shahidalparvezmalik/saas-license-cost-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/shahidalparvezmalik/saas-license-cost-intelligence/actions/workflows/tests.yml)
+
+## What it demonstrates
+
+- CSV-based SaaS subscription inventory and validation
+- Usage and renewal-window rules with configurable assumptions
+- Explainable per-application potential savings estimate
+- Executive KPIs, usage/cost charts, human review queue and CSV export
+- Synthetic demo data, automated tests, Docker packaging, and CI workflow
+
+## Architecture
+
+![Prototype data flow and human decision gate](docs/architecture.svg)
+
+CSV input flows through schema/value checks and deterministic review rules into a local dashboard. Recommendations are not executed. No live identity integrations or approval service are implemented.
 
 ## Quick start
 
@@ -13,34 +31,45 @@ pip install -e '.[test]'
 streamlit run app.py
 ```
 
-Use `data/demo_inventory.csv` or upload a CSV with these required columns:
+The app loads `data/demo_inventory.csv` by default. Upload a CSV using these required columns:
 
 | Field | Meaning |
 |---|---|
 | `application`, `department` | App and owning department |
-| `assigned_seats` | Purchased/assigned seats in inventory |
-| `active_users_30d` | Users observed active in preceding 30 days |
+| `assigned_seats` | Assigned/purchased seats in the sample inventory |
+| `active_users_30d` | Users observed active in the prior 30 days |
 | `annual_cost_per_seat` | Annualized seat cost (USD in demo) |
-| `renewal_date` | Date in `YYYY-MM-DD` format |
+| `renewal_date` | Contract renewal date (`YYYY-MM-DD`) |
 
-The analysis date, renewal horizon and low-utilization threshold can be adjusted. Demo data is synthetic.
+Set the analysis date, renewal horizon and low-utilization threshold in the sidebar. For repeatable sample calculations use analysis date **2026-12-14**, renewal horizon **90 days** and utilization threshold **50%**. On this synthetic dataset, the output estimate is **$30,624**; this is illustrative only, not measured or realized saving.
 
 ## Estimate and limitations
 
 `potential annual savings = max(assigned seats − active users in prior 30 days, 0) × annual cost per seat`
 
-This is an **opportunity estimate**, not forecast or realized saving. It assumes per-seat annual cost and that seats above observed active use could be reviewed. It excludes contract minimums, tiered pricing, taxes, shared/service accounts, leave, seasonal usage, retention requirements, reassignment restrictions, implementation costs and business criticality. Different windows or source data can change the output. Validate contracts, telemetry and business need before decisions.
+This opportunity estimate assumes annual per-seat pricing and that seats above observed active usage could be reviewed. It excludes contract minimums, tiered pricing, taxes, shared/service accounts, leave, seasonal usage, retention requirements, reassignment restrictions, implementation costs and business criticality. Different source data, analysis dates or windows can change the result. Validate contracts, telemetry and business need before decisions.
 
-The review queue is for human review only. No automated deprovisioning, identity integration or approval workflow is implemented. Do not upload confidential, personal or employer data to a public demo.
+The queue recommends human review only. No automated deprovisioning, identity integration or approval workflow is implemented. The app has no authentication layer; do not expose it with sensitive data. Do not upload confidential, personal or employer data to a public demo.
 
-## Verification
+## Docker
+
+```bash
+docker build -t saas-license-cost-intelligence .
+docker run --rm -p 8501:8501 saas-license-cost-intelligence
+```
+
+Then open `http://localhost:8501`.
+
+## Tests and CI
 
 ```bash
 pytest
 ```
 
-Prototype status: local demo and automated tests; no production deployment or live integrations claimed.
+GitHub Actions runs the tests on pushes and pull requests. A local test pass does not imply that remote CI has completed successfully.
 
-## License
+## Status and license
 
-MIT. See `LICENSE`.
+**Prototype status:** local demo with synthetic data and automated tests. No production deployment, live integrations, or realized business outcomes claimed.
+
+MIT License; see `LICENSE`.
