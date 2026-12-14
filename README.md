@@ -66,7 +66,17 @@ Then open `http://localhost:8501`.
 pytest
 ```
 
-GitHub Actions runs the tests on pushes and pull requests. A local test pass does not imply that remote CI has completed successfully.
+GitHub Actions runs tests on pushes and pull requests. A local test pass does not imply that remote CI has completed successfully.
+
+### Automate GitHub Topics
+
+The `Sync repository topics` workflow can apply this repository's topic list on demand. To enable it once:
+
+1. Create a fine-grained GitHub token limited to this repository with **Administration: Read and write** permission.
+2. Add it in **Settings → Secrets and variables → Actions** as `REPO_SETTINGS_TOKEN`.
+3. Open **Actions → Sync repository topics → Run workflow**. The workflow calls GitHub's topics API; it does not print or store the token in the repository.
+
+After that one-time setup, topic updates can be applied by running the workflow. Do not expose the token in commits, issues, or logs.
 
 ## Status and license
 

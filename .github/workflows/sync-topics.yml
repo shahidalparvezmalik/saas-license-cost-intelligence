@@ -1,0 +1,22 @@
+name: Sync repository topics
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  sync-topics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set repository topics
+        env:
+          GH_TOKEN: ${{ secrets.REPO_SETTINGS_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "Missing required repository secret REPO_SETTINGS_TOKEN" >&2
+            exit 1
+          fi
+          gh api --method PUT "repos/$GH_REPO/topics" \
+            -H "Accept: application/vnd.github+json" \
+            --input - <<'JSON'
+          {"names":["saas-management","software-asset-management","finops","license-management","cost-optimization","it-governance","streamlit","synthetic-data"]}
+          JSON
