@@ -1,0 +1,6 @@
+application,department,assigned_seats,active_users_30d,annual_cost_per_seat,renewal_date
+CollabSuite,Technology,100,82,240,2027-02-15
+DesignCloud,Marketing,50,21,480,2027-01-20
+ProjectFlow,Operations,80,76,180,2027-06-30
+SalesCRM,Sales,60,44,720,2027-01-12
+SecureVault,Security,40,39,144,2027-08-01
