@@ -68,15 +68,11 @@ pytest
 
 GitHub Actions runs tests on pushes and pull requests. A local test pass does not imply that remote CI has completed successfully.
 
-### Automate GitHub Topics
+## GitHub Topics
 
-The `Sync repository topics` workflow applies this repository's topic list when manually dispatched. One-time setup:
+This repository is tagged with `saas-management`, `software-asset-management`, `finops`, `license-management`, `cost-optimization`, `it-governance`, `streamlit` and `synthetic-data`. These are discovery labels only; they do not imply live integrations or production deployment.
 
-1. Create a fine-grained token scoped only to this repository with **Administration: Read and write** permission.
-2. Add it under **Settings → Secrets and variables → Actions** as `REPO_SETTINGS_TOKEN`.
-3. Run **Actions → Sync repository topics → Run workflow**.
-
-The workflow passes the token only through the `GH_TOKEN` environment variable to GitHub CLI. **Never commit the token, paste it into source code, or print it in logs.** After the last required topic update, revoke the token in GitHub **Settings → Developer settings → Fine-grained tokens** and remove the `REPO_SETTINGS_TOKEN` repository secret. If future updates are needed, create a fresh narrowly scoped token and repeat the setup.
+The former PAT-dependent Topics-sync workflow has been retired. For future portfolio repositories created through the approved publishing workflow, project-specific Topics are applied with the authenticated GitHub CLI/REST fallback and verified by reading back repository metadata. This is an agent-assisted publishing step, not an account-wide watcher for repositories created independently.
 
 ## Status and license
 
